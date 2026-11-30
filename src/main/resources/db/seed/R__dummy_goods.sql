@@ -9,7 +9,7 @@
 --   CLOSED   : 2025-01-01 ~ 2025-01-31  → RESERVATION_CLOSED 확인용
 
 -- ───────── 굿즈 ─────────
-INSERT INTO goods (id, title, description, reservation_start_at, reservation_end_at, created_at, updated_at) VALUES
+INSERT INTO product (id, title, description, reservation_start_at, reservation_end_at, created_at, updated_at) VALUES
 ( 1, '[더미] 공식 응원봉',     '단일 옵션 굿즈',                '2026-01-01 00:00:00', '2099-12-31 23:59:59', '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
 ( 2, '[더미] 시즌 그리팅 세트', '옵션 2개 (버전 A/B)',           '2026-01-01 00:00:00', '2099-12-31 23:59:59', '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
 ( 3, '[더미] 포토카드 세트',    '옵션 3개',                      '2026-01-01 00:00:00', '2099-12-31 23:59:59', '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
@@ -26,8 +26,8 @@ ON DUPLICATE KEY UPDATE
   updated_at = VALUES(updated_at);
 
 -- ───────── 옵션 ─────────
--- 컬럼: id, goods_id, option_name, price, stock_qty, max_qty
-INSERT INTO goods_option (id, goods_id, option_name, price, stock_qty, max_qty, created_at, updated_at) VALUES
+-- 컬럼: id, product_id, name, price, stock_qty, max_qty
+INSERT INTO product_option (id, product_id, name, price, stock_qty, max_qty, created_at, updated_at) VALUES
 -- 1) 응원봉 (1개)
 ( 1,  1, '기본',              35000, 100, 2, '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
 -- 2) 시즌 그리팅 (2개)
@@ -69,5 +69,5 @@ INSERT INTO goods_option (id, goods_id, option_name, price, stock_qty, max_qty, 
 (29, 10, '버건디',            38000,  70, 2, '2026-01-01 00:00:00', '2026-01-01 00:00:00'),
 (30, 10, '아이보리',          38000,  70, 2, '2026-01-01 00:00:00', '2026-01-01 00:00:00')
 ON DUPLICATE KEY UPDATE
-  goods_id = VALUES(goods_id), option_name = VALUES(option_name), price = VALUES(price),
+  product_id = VALUES(product_id), name = VALUES(name), price = VALUES(price),
   stock_qty = VALUES(stock_qty), max_qty = VALUES(max_qty), updated_at = VALUES(updated_at);

@@ -1,4 +1,4 @@
-package com.eruption.eruption.goods.entity;
+package com.eruption.eruption.product.entity;
 
 import com.eruption.eruption.global.common.BaseTimeEntity;
 import com.eruption.eruption.global.exception.BusinessException;
@@ -14,7 +14,7 @@ import java.time.LocalDateTime;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class Goods extends BaseTimeEntity {
+public class Product extends BaseTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,7 +41,7 @@ public class Goods extends BaseTimeEntity {
         }
 
     @Builder
-    public Goods(String title, String description,
+    public Product(String title, String description,
                  LocalDateTime reservationStartAt, LocalDateTime reservationEndAt) {
         this.title = title;
         this.description = description;

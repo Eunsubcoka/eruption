@@ -1,4 +1,4 @@
-package com.eruption.eruption.goods.entity;
+package com.eruption.eruption.product.entity;
 
 import com.eruption.eruption.global.common.BaseTimeEntity;
 import com.eruption.eruption.global.exception.BusinessException;
@@ -12,18 +12,18 @@ import lombok.NoArgsConstructor;
 @Entity
 @Getter
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
-public class GoodsOption extends BaseTimeEntity {
+public class ProductOption extends BaseTimeEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "goods_id")
-    private Goods goods;
+    @JoinColumn(name = "product_id")
+    private Product product;
 
     @Column(nullable = false)
-    private String optionName;
+    private String name;
 
     @Column(nullable = false)
     private int price;
@@ -42,10 +42,10 @@ public class GoodsOption extends BaseTimeEntity {
     }
 
     @Builder
-    public GoodsOption(Goods goods, String optionName, int price,
+    public ProductOption(Product product, String name, int price,
                        int stockQty, int maxQty) {
-        this.goods = goods;
-        this.optionName = optionName;
+        this.product = product;
+        this.name = name;
         this.price = price;
         this.stockQty = stockQty;
         this.maxQty = maxQty;

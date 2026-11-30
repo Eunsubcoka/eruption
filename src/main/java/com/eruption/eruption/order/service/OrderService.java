@@ -2,8 +2,8 @@ package com.eruption.eruption.order.service;
 
 import com.eruption.eruption.global.exception.BusinessException;
 import com.eruption.eruption.global.exception.ErrorCode;
-import com.eruption.eruption.goods.entity.GoodsOption;
-import com.eruption.eruption.goods.repository.GoodsOptionRepository;
+import com.eruption.eruption.product.entity.ProductOption;
+import com.eruption.eruption.product.repository.ProductOptionRepository;
 import com.eruption.eruption.order.dto.CreateOrderRequest;
 import com.eruption.eruption.order.dto.OrderResponse;
 import com.eruption.eruption.order.entity.OrderItem;
@@ -25,7 +25,7 @@ import java.util.stream.Collectors;
 public class OrderService {
     private final OrderItemRepository orderItemRepository;
     private final OrdersRepository ordersRepository;
-    private final GoodsOptionRepository goodsOptionRepository;
+    private final ProductOptionRepository productOptionRepository;
     private final UserRepository userRepository;
 
     @Transactional
@@ -42,33 +42,33 @@ public class OrderService {
         // 옵션만 리스트화
         List<Long> optionIds = List.copyOf(qtyByOption.keySet());
 
-        List<GoodsOption> options = goodsOptionRepository.findAllWithGoodsByIdIn(optionIds);
+        List<ProductOption> options = productOptionRepository.findAllWithProductByIdIn(optionIds);
         // 요청 옵션 검증
         if (options.size() != optionIds.size()) {
-            throw new BusinessException(ErrorCode.GOODS_OPTION_NOT_FOUND);
+            throw new BusinessException(ErrorCode.PRODUCT_OPTION_NOT_FOUND);
         }
 
         int totalAmt = 0;
         List<OrderItem> orderItems = new ArrayList<>();
 
-        for (GoodsOption goodsOption : options) {
+        for (ProductOption productOption : options) {
 
-            int qty = qtyByOption.get(goodsOption.getId());
+            int qty = qtyByOption.get(productOption.getId());
 
             // 굿즈 유효 기간 검증
-            goodsOption.getGoods().validateReservable(now);
+            productOption.getProduct().validateReservable(now);
             // 수량 검증 및 재고 차감
-            goodsOption.decreaseStock(qty);
+            productOption.decreaseStock(qty);
             // 주문 아이템 생성
             OrderItem orderItem = OrderItem.builder()
-                    .goodsOption(goodsOption)
-                    .price(goodsOption.getPrice())
+                    .productOption(productOption)
+                    .price(productOption.getPrice())
                     .qty(qty)
                     .build();
 
             orderItems.add(orderItem);
 
-            totalAmt += goodsOption.getPrice() * qty;
+            totalAmt += productOption.getPrice() * qty;
 
         }
 

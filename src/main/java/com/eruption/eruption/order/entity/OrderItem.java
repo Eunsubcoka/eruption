@@ -1,7 +1,7 @@
 package com.eruption.eruption.order.entity;
 
 import com.eruption.eruption.global.common.BaseTimeEntity;
-import com.eruption.eruption.goods.entity.GoodsOption;
+import com.eruption.eruption.product.entity.ProductOption;
 import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Builder;
@@ -18,8 +18,8 @@ public class OrderItem extends BaseTimeEntity {
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "goods_option_id")
-    private GoodsOption goodsOption;
+    @JoinColumn(name = "product_option_id")
+    private ProductOption productOption;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "order_id")
@@ -33,8 +33,8 @@ public class OrderItem extends BaseTimeEntity {
 
 
     @Builder
-    public OrderItem(GoodsOption goodsOption, int qty, int price) {
-        this.goodsOption = goodsOption;
+    public OrderItem(ProductOption productOption, int qty, int price) {
+        this.productOption = productOption;
         this.qty = qty;
         this.price = price;
     }

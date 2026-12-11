@@ -57,8 +57,10 @@ public class OrderService {
 
             // 굿즈 유효 기간 검증
             productOption.getProduct().validateReservable(now);
-            // 수량 검증 및 재고 차감
-            productOption.decreaseStock(qty);
+            // 수량 검증
+            productOption.validateQty(qty);
+            if(productOptionRepository.decreaseStock(productOption.getId(), qty) == 0)
+                throw new BusinessException(ErrorCode.OUT_OF_STOCK);
             // 주문 아이템 생성
             OrderItem orderItem = OrderItem.builder()
                     .productOption(productOption)

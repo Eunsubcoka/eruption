@@ -34,11 +34,9 @@ public class ProductOption extends BaseTimeEntity {
     @Column(nullable = false)
     private int maxQty;
 
-    public void decreaseStock(int qty) {
+    public void validateQty(int qty) {
         if(qty <= 0) throw new BusinessException(ErrorCode.INVALID_INPUT);
         if(qty > maxQty) throw new BusinessException(ErrorCode.EXCEED_MAX_QTY);
-        if(stockQty < qty) throw new BusinessException(ErrorCode.OUT_OF_STOCK);
-        this.stockQty -= qty;
     }
 
     @Builder

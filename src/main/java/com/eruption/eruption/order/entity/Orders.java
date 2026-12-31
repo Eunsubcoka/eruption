@@ -24,7 +24,7 @@ public class Orders extends BaseTimeEntity {
     @JoinColumn(name = "user_id")
     private User user;
 
-    @Column(nullable = false,unique = true)
+    @Column(nullable = false, unique = true)
     private String orderNo;
 
     @Column(nullable = false)

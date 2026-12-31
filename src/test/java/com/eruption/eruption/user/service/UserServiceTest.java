@@ -1,6 +1,6 @@
 package com.eruption.eruption.user.service;
 
-import com.eruption.eruption.global.exception.DuplicateEmailException;
+import com.eruption.eruption.global.exception.BusinessException;
 import com.eruption.eruption.user.dto.SignUpRequest;
 import com.eruption.eruption.user.dto.SignUpResponse;
 import com.eruption.eruption.user.entity.User;
@@ -52,7 +52,7 @@ class UserServiceTest {
         // when & then
         assertThatThrownBy(() ->
                 userService.signUp(new SignUpRequest("a@a.com", "password123", "은섭")))
-                .isInstanceOf(DuplicateEmailException.class);
+                .isInstanceOf(BusinessException.class);
     }
     @Test
     void 비밀번호가_암호화돼서_저장된다(){

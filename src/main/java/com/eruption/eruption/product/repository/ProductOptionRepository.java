@@ -7,6 +7,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;
+import java.util.Optional;
 
 public interface ProductOptionRepository extends JpaRepository<ProductOption, Long> {
         List<ProductOption> findByProductId(Long productId);
@@ -16,6 +17,7 @@ public interface ProductOptionRepository extends JpaRepository<ProductOption, Lo
         @Query("update ProductOption o set o.stockQty = o.stockQty - :qty " +
                 "where o.id = :id and o.stockQty >= :qty")
         int decreaseStock(@Param("id") Long id, @Param("qty") int qty);
-
+        @Query("select o.stockQty from ProductOption o where o.id = :id")
+        Optional<Integer> findStockQtyById(@Param("id") Long id);
 }
 
